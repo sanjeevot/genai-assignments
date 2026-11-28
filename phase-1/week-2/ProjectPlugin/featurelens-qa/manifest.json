@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "FeatureLens QA",
+  "description": "Turns Jira and Azure DevOps user stories into structured ICEPOT QA reports.",
+  "version": "1.2.0",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": [
+    "https://*.atlassian.net/*",
+    "https://*.jira.com/*",
+    "https://dev.azure.com/*",
+    "https://*.visualstudio.com/*",
+    "https://api.groq.com/*",
+    "https://api.openai.com/*"
+  ],
+  "action": {
+    "default_title": "FeatureLens QA",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.atlassian.net/*",
+        "https://*.jira.com/*",
+        "https://dev.azure.com/*",
+        "https://*.visualstudio.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
